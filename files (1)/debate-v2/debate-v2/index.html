@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DebateIA — Entrena el teu pensament crític</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 1: SELECCIÓ DE TEMA
+  ═══════════════════════════════════════════ -->
+  <div id="screen-home" class="screen active">
+    <div class="home-bg-orb orb-1"></div>
+    <div class="home-bg-orb orb-2"></div>
+
+    <div class="home-inner">
+      <div class="home-badge">Treball de Recerca · IA &amp; Argumentació</div>
+
+      <h1 class="home-title">
+        Entrena el teu<br>
+        <span>pensament crític</span>
+      </h1>
+      <p class="home-sub">
+        Tria un tema, defensa la teva postura i debat contra una IA que sempre et portarà la contrària.
+        Desenvolupa la capacitat d'argumentació i detecta fal·làcies en temps real.
+      </p>
+
+      <div class="topic-section">
+        <div class="topic-label">Tria un tema predefinit</div>
+        <div class="topics-grid">
+          <button class="topic-card active" data-topic="Les xarxes socials fan més mal que bé a la societat">
+            <span class="tc-icon">📱</span>
+            <span class="tc-text">Xarxes socials</span>
+          </button>
+          <button class="topic-card" data-topic="La intel·ligència artificial suposarà una amenaça per a l'ocupació humana">
+            <span class="tc-icon">🤖</span>
+            <span class="tc-text">IA i treball</span>
+          </button>
+          <button class="topic-card" data-topic="L'educació universitària hauria de ser gratuïta per a tothom">
+            <span class="tc-icon">🎓</span>
+            <span class="tc-text">Educació gratuïta</span>
+          </button>
+          <button class="topic-card" data-topic="Els deures escolars són necessaris per a l'aprenentatge">
+            <span class="tc-icon">📚</span>
+            <span class="tc-text">Deures escolars</span>
+          </button>
+          <button class="topic-card" data-topic="El vegetarianisme hauria de ser promogut activament pel govern">
+            <span class="tc-icon">🥦</span>
+            <span class="tc-text">Vegetarianisme</span>
+          </button>
+          <button class="topic-card" data-topic="Els videojocs tenen més efectes positius que negatius en els joves">
+            <span class="tc-icon">🎮</span>
+            <span class="tc-text">Videojocs</span>
+          </button>
+        </div>
+
+        <div class="divider"><span>o escriu el teu propi tema</span></div>
+
+        <div class="custom-row">
+          <input
+            type="text"
+            id="custom-topic"
+            placeholder="Escriu aquí el tema del debat..."
+          />
+        </div>
+
+        <button id="start-btn" class="start-btn">
+          Iniciar el debat
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- PLANIFICACIÓ COLLAPSIBLE -->
+      <details class="planning-block">
+        <summary>Veure planificació del treball de recerca</summary>
+        <div class="planning-content">
+
+          <div class="plan-item">
+            <div class="plan-num">01</div>
+            <div class="plan-body">
+              <div class="plan-tag">Tema</div>
+              <div class="plan-text">Creació d'una plataforma web amb intel·ligència artificial per entrenar l'argumentació i el debat.</div>
+            </div>
+          </div>
+
+          <div class="plan-item">
+            <div class="plan-num">02</div>
+            <div class="plan-body">
+              <div class="plan-tag">Hipòtesi</div>
+              <div class="plan-text">És possible millorar la capacitat d'argumentar d'una persona mitjançant la pràctica de debats contra una IA?</div>
+            </div>
+          </div>
+
+          <div class="plan-item">
+            <div class="plan-num">03</div>
+            <div class="plan-body">
+              <div class="plan-tag">Objectiu</div>
+              <div class="plan-text">Determinar si una eina digital basada en IA pot ajudar els estudiants a desenvolupar el pensament crític i la capacitat d'argumentació.</div>
+            </div>
+          </div>
+
+          <div class="plan-item">
+            <div class="plan-num">04</div>
+            <div class="plan-body">
+              <div class="plan-tag">Metodologia</div>
+              <div class="plan-text">Desenvolupament d'una aplicació web funcional amb HTML, CSS, JavaScript i l'API de Gemini, seguida de proves pràctiques per avaluar-ne l'eficàcia.</div>
+            </div>
+          </div>
+
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA 2: XATBOT DE DEBAT
+  ═══════════════════════════════════════════ -->
+  <div id="screen-chat" class="screen">
+    <header class="chat-header">
+      <button id="back-btn" class="back-btn" aria-label="Tornar">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M14 9H4M8 5L4 9l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Tornar
+      </button>
+      <div class="chat-header-center">
+        <div class="chat-header-title">DebateIA</div>
+        <div class="chat-header-topic" id="header-topic">—</div>
+      </div>
+      <button id="reset-btn" class="reset-btn">Reiniciar</button>
+    </header>
+
+    <div class="chat-messages" id="chat-messages">
+      <!-- messages injected by JS -->
+    </div>
+
+    <!-- SCORE BAR (apareix després de 3 missatges) -->
+    <div class="score-bar" id="score-bar">
+      <div class="score-bar-title">Avaluació en curs</div>
+      <div class="score-items">
+        <div class="si">
+          <span class="si-label">Arguments</span>
+          <div class="si-track"><div class="si-fill" id="fill-arg"></div></div>
+          <span class="si-val" id="val-arg">—</span>
+        </div>
+        <div class="si">
+          <span class="si-label">Lògica</span>
+          <div class="si-track"><div class="si-fill" id="fill-log"></div></div>
+          <span class="si-val" id="val-log">—</span>
+        </div>
+        <div class="si">
+          <span class="si-label">Evidències</span>
+          <div class="si-track"><div class="si-fill" id="fill-evi"></div></div>
+          <span class="si-val" id="val-evi">—</span>
+        </div>
+      </div>
+      <p class="score-feedback" id="score-feedback"></p>
+    </div>
+
+    <div class="chat-input-wrap">
+      <div class="chat-input-box">
+        <textarea
+          id="user-input"
+          placeholder="Escriu el teu argument..."
+          rows="1"
+        ></textarea>
+        <button id="send-btn" aria-label="Enviar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M17 10L3 3l3.5 7L3 17l14-7z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-hint">
+        <kbd>Enter</kbd> per enviar &middot; <kbd>Shift+Enter</kbd> nova línia
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
